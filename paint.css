@@ -347,18 +347,18 @@ a:hover {
 .img .image-container{
     display: flex;
     flex-wrap: wrap;
-    gap: 15px;
+    gap: clamp(0.75rem, 2vw, 1rem);
     justify-content: center;
-    padding: 10px;
-    width: auto;
+    padding: clamp(0.5rem, 2vw, 1rem);
+    width: 100%;
     height: auto;
-    
 }
 
 .img .image-container .image{
-    height: 28.125rem;
-    width: 23rem;
-    border: 10px solid whitesmoke;
+    height: auto;
+    width: clamp(200px, 90vw, 23rem);
+    aspect-ratio: 16/9;
+    border: clamp(5px, 1vw, 10px) solid whitesmoke;
     box-shadow: 0 5px 15px rgba(0,0,0,.1);
     overflow: hidden;
     cursor: pointer;
@@ -369,11 +369,31 @@ a:hover {
     width: 100%;
     object-fit: cover;
     transition: .2s linear;
-    
 }
 
 .img .image-container .image:hover img{
     opacity: 0.5;
+}
+
+@media (max-width: 768px) {
+    .img .image-container .image {
+        width: 100%;
+        max-width: 400px;
+    }
+}
+
+@media (max-width: 480px) {
+    .img .image-container {
+        gap: 0.5rem;
+        padding: 0.5rem;
+    }
+    
+    .img .image-container .image {
+        width: 100%;
+        height: auto;
+        aspect-ratio: 1;
+        border: 5px solid whitesmoke;
+    }
 }
 
 .img .popup-image {
@@ -412,34 +432,40 @@ a:hover {
     transform: translate(-50%, -50%);
     border: 5px solid #fff;
     border-radius: 5px;
-    width: 750px;
+    width: min(90%, 750px);
+    max-height: 80vh;
     object-fit: cover;
     animation: zoom 0.6s forwards; 
 }
+
 .img .popup-image #popup-caption {
     position: absolute;
-    bottom: 20px;
+    bottom: 1.25rem;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 20px;
+    font-size: clamp(0.875rem, 2vw, 1.25rem);
     background-color: rgba(0, 0, 0, 0.6);
-    padding: 5px 10px;
+    padding: 0.5rem 1rem;
     border-radius: 5px;
-    z-index: 101; 
+    z-index: 101;
+    max-width: 90%;
 }
 
 .img .popup-image .close {
     position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 50px;
+    top: 1rem;
+    right: 1rem;
+    font-size: clamp(2rem, 5vw, 3.125rem);
     font-weight: bolder;
     transition: 0.6s ease;
     color: #fff;
     cursor: pointer;
     z-index: 101;
-    width: 50px;
+    width: clamp(2rem, 5vw, 3.125rem);
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
 
 .img .popup-image .prev,
@@ -447,15 +473,17 @@ a:hover {
     cursor: pointer;
     position: absolute;
     top: 50%;
-    width: 50px;
-    padding: 16px;
+    transform: translateY(-50%);
+    width: auto;
+    padding: clamp(0.75rem, 2vw, 1rem);
     color: white;
     font-weight: bold;
-    font-size: 30px;
+    font-size: clamp(1.5rem, 4vw, 1.875rem);
     transition: 0.6s ease;
     user-select: none;
     z-index: 102;
 }
+
 .img .popup-image .prev:hover,
 .img .popup-image .next:hover,
 .img .popup-image .close:hover {
@@ -464,23 +492,17 @@ a:hover {
 }
 
 .img .popup-image .prev {
-    left: 0;
+    left: 0.5rem;
 }
 
 .img .popup-image .next {
-    right: 0;
-    
-}
-@media (max-width:953px) {
-    .img .popup-image img {
-        width: 95%;
-    }
+    right: 0.5rem;
 }
 
 /*Start Footer*/
 footer {
     background-color: #121212;
-    padding: 60px 20px;
+    padding: clamp(2rem, 5vw, 3.75rem) clamp(1rem, 2vw, 1.25rem);
   }
   footer .text {
     max-width: 500px;
@@ -488,58 +510,71 @@ footer {
   }
   footer .text h2 {
     font-family: 'Source Sans Pro', sans-serif;
-    font-size: 19px;
-    letter-spacing: 1.9px;
-    margin-bottom: 25px;
+    font-size: clamp(1.125rem, 3vw, 1.1875rem);
+    letter-spacing: 0.15em;
+    margin-bottom: clamp(1.25rem, 3vw, 1.5625rem);
   }
   footer .text .fa-asterisk {
-    font-size: 12px;
+    font-size: 0.75rem;
   }
   footer .text p {
-    line-height: 27px;
+    line-height: 1.7;
+    font-size: clamp(0.875rem, 2vw, 1rem);
   }
   footer .contact-container {
-    padding: 40px 0;
+    padding: clamp(2rem, 4vw, 2.5rem) 0;
     max-width: 1000px;
     margin: auto;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
   }
   footer .contact-container > div {
     flex: 1;
+    min-width: 200px;
   }
   footer .contact-container h3 {
-    font-size: 19px;
-    letter-spacing: 1.9px;
+    font-size: clamp(1.125rem, 3vw, 1.1875rem);
+    letter-spacing: 0.15em;
   }
   footer .social-media .links a {
-    margin: 0 10px;
-    font-size: 25px;
+    margin: 0 0.75rem;
+    font-size: clamp(1.25rem, 4vw, 1.5625rem);
   }
   footer .newsletter input {
-    padding: 10px;
-    width: 270px;
+    padding: 0.625rem;
+    width: clamp(100%, 100%, 270px);
     background-color: #eee;
     border: none;
-    margin-left: -15px;
+    margin-left: 0;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  @media (max-width: 768px) {
+    footer .newsletter input {
+        width: 100%;
+        margin-bottom: 1rem;
+    }
   }
   footer .newsletter i {
-    margin-left: -40px;
+    margin-left: -2.5rem;
     vertical-align: middle;
-    font-size: 21px;
+    font-size: 1.3125rem;
   }
   .copyright {
-    padding: 15px 40px 30px;
+    padding: 1rem clamp(1rem, 2vw, 2.5rem) 2rem;
     background-color: #262526;
   }
   .copyright .svg-up {
     top: 0;
     left: 50%;
-    margin-left: -96px;
-    margin-top: -50px;
+    margin-left: -6rem;
+    margin-top: -3.125rem;
   }
   .copyright .arrow-up {
-    width: 40px;
-    height: 30px;
-    top: -45px;
+    width: 2.5rem;
+    height: 1.875rem;
+    top: -2.8rem;
     color: #fff;
     line-height: 1.9
   }
@@ -548,14 +583,14 @@ footer {
   }
   .copyright li {
     color: #919191;
-    font-size: 14px;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
   }
   .copyright li:not(:last-of-type):after {
     content: '•';
-    margin: 10px;
+    margin: 0.625rem;
   }
   .copyright .CTA {
-    margin-top: 25px;
+    margin-top: 1.5625rem;
   }
   .copyright .CTA li a {
     color: #919191;
@@ -571,44 +606,48 @@ footer {
     height: 40vh;
   }
   .contact {
-    padding: 78px 40px;
+    padding: clamp(2rem, 5vw, 4.875rem) clamp(1rem, 2vw, 2.5rem);
   }
   .contact > div {
     flex: 50%;
+    min-width: 250px;
   }
   .contact .text p {
-    margin-bottom: 30px;
+    margin-bottom: clamp(1.5rem, 3vw, 1.875rem);
+    font-size: clamp(0.875rem, 2vw, 1rem);
   }
   .contact .text i {
-    width: 50px;
-    height: 50px;
+    width: clamp(3rem, 8vw, 3.125rem);
+    height: clamp(3rem, 8vw, 3.125rem);
     background-color: #000;
     border-radius: 50%;
-    line-height: 48px;
-    font-size: 24px;
+    line-height: 3rem;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
   }
   .contact .text h2 {
     font-family: source_sans_problack, sans-serif;
-    font-size: 24px;
+    font-size: clamp(1.25rem, 3vw, 1.5rem);
     color: #262626;
-    letter-spacing: 2.4px;
-    margin-bottom: 20px;
+    letter-spacing: 0.15em;
+    margin-bottom: clamp(1rem, 2vw, 1.25rem);
   }
   .contact .form {
-    margin-left: 48px;
+    margin-left: clamp(1.5rem, 3vw, 3rem);
   }
   .contact .form form label {
-    margin-bottom: 5px;
+    margin-bottom: 0.3rem;
     color: #515151;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
   }
   .contact .form form input, .contact .form form textarea {
     display: block;
     width: 100%;
-    padding: 10px;
-    margin-bottom: 24px;
+    padding: 0.625rem;
+    margin-bottom: 1.5rem;
     border-radius: 5px;
     border: 2px solid #D8D8D8;
     outline: none;
+    font-size: 1rem;
   }
   .contact .form form input:focus, .contact .form form textarea:focus {
     border-color: #a96700;
@@ -620,8 +659,27 @@ footer {
   }
   .contact .form form button {
     background-color: #262526;
-    padding: 12px 30px;
-    font-size: 12px;
+    padding: 0.75rem 2rem;
+    font-size: clamp(0.75rem, 1.5vw, 0.875rem);
+    cursor: pointer;
+    border: none;
+    color: white;
+  }
+  
+  @media (max-width: 768px) {
+    .contact {
+        display: flex;
+        flex-direction: column;
+    }
+    
+    .contact > div {
+        flex: 1 1 100%;
+    }
+    
+    .contact .form {
+        margin-left: 0;
+        margin-top: 2rem;
+    }
   }
   /*End Contact Page*/
   

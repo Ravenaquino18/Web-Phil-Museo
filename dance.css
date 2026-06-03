@@ -343,61 +343,88 @@ a:hover {
   display: flex;
   justify-content: space-between;
   flex-wrap: wrap;
+  gap: 1rem;
 }
+
 .video .content .videobox {
-  margin-left: auto;
-  margin-right: auto;
-  padding: 15px;
+  margin: 0 auto;
+  padding: clamp(0.75rem, 2vw, 1rem);
+  flex: 1 1 100%;
+  min-width: 250px;
+  max-width: 600px;
 }
 
 .video.heading {
-  margin: auto;
+  margin: 0 auto;
+  padding: 1rem;
 }
 
 .video.heading h1 {
   margin: auto;
   font-weight: 500; 
-  font-size: 30px;
+  font-size: clamp(1.5rem, 5vw, 1.875rem);
 }
 
 h1 {
   text-align: center;
+  font-size: clamp(1.25rem, 4vw, 1.875rem);
 }
+
 p {
   text-align: center;
+  font-size: clamp(0.875rem, 2vw, 1rem);
+}
+
+@media (max-width: 768px) {
+  .video .content .videobox {
+    flex: 1 1 100%;
+    max-width: 100%;
+  }
 }
 
 /*Start Footer*/
 footer {
   background-color: #121212;
-  padding: 60px 20px;
+  padding: clamp(2rem, 5vw, 3.75rem) clamp(1rem, 2vw, 1.25rem);
 }
+
 footer .text {
   max-width: 500px;
   margin: auto;
 }
+
 footer .text h2 {
   font-family: 'Source Sans Pro', sans-serif;
-  font-size: 19px;
-  letter-spacing: 1.9px;
-  margin-bottom: 25px;
+  font-size: clamp(1.125rem, 3vw, 1.1875rem);
+  letter-spacing: 0.15em;
+  margin-bottom: clamp(1.25rem, 3vw, 1.5625rem);
 }
+
 footer .text .fa-asterisk {
-  font-size: 12px;
+  font-size: 0.75rem;
 }
+
 footer .text p {
-  line-height: 27px;
+  line-height: 1.7;
+  font-size: clamp(0.875rem, 2vw, 1rem);
 }
+
 footer .contact-container {
-  padding: 40px 0;
+  padding: clamp(2rem, 4vw, 2.5rem) 0;
   max-width: 1000px;
   margin: auto;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
 }
+
 footer .contact-container > div {
   flex: 1;
+  min-width: 200px;
 }
+
 footer .contact-container h3 {
-  font-size: 19px;
+  font-size: clamp(1.125rem, 3vw, 1.1875rem);
   letter-spacing: 1.9px;
 }
 footer .social-media .links a {

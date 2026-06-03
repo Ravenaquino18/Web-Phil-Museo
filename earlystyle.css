@@ -46,8 +46,8 @@
 .caption h3 {
     color: #fff;
     text-align: center;
-    font-size: 50px;
-    padding: 18px;
+    font-size: clamp(1.5rem, 8vw, 3.125rem);
+    padding: 1.125rem;
 }
 .caption p {
     max-width: 600px;
@@ -55,7 +55,7 @@
     margin: 0px auto;
     color: #ffffff;
     text-align: center;
-    font-size: 18px;
+    font-size: clamp(0.875rem, 3vw, 1.125rem);
     line-height: 1.5em;
 }
 .arrow {
@@ -69,7 +69,7 @@
     transform: background 500ms;
 }
 .arrow img {
-    width: 50px;
+    width: clamp(2rem, 5vw, 3.125rem);
 }
 .arrow:hover {
     background: rgba(0, 0, 0, .4);
@@ -86,8 +86,8 @@
     position: absolute;
     bottom: 0;
     left: 50%;
-    width: 70px;
-    height: 70px;
+    width: clamp(3rem, 8vw, 4.375rem);
+    height: clamp(3rem, 8vw, 4.375rem);
     border-radius: 50%;
     background-color: #000000cb;
     border: none;
